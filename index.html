@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="preload" as="script" href="viewer-hd.js"><title>History, Captured in Light · Ürgüp</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="preload" as="script" href="viewer-hd.js?v=layers4"><title>History, Captured in Light · Ürgüp</title>
 <style>
 :root{color-scheme:dark;--gold:#ffc065;--rule:#d2e2de42;--dark:#09141c;--paper:#f7f3e7}
 *{box-sizing:border-box}body{margin:0;background:var(--dark);color:var(--paper);font:14px 'Avenir Next','Segoe UI',sans-serif;overflow:hidden}#wait{position:fixed;top:46%;text-align:center;width:100%;color:var(--gold);letter-spacing:2px}body>canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}body>canvas:active{cursor:grabbing}
@@ -44,11 +44,29 @@ dialog{background:#0a1922;color:var(--paper);border:1px solid var(--rule);border
 @media(max-height:500px){#wait{padding:6vh}#wait p{margin:0 0 12px}#state{top:24%}}
 @media (max-width:600px){#ui{inset:0 0 env(safe-area-inset-bottom,0) 0}#wait{background-color:#132329}#desc{max-width:70%}#sub{line-height:1.35}#wait h1{font-size:33px}#wait p{margin-bottom:18px}#wait a,#retry{padding:9px 11px;margin-right:2px}#state{top:calc(5% + 117px)}}
 @media (max-width:360px){header button{font-size:10px;padding-inline:3px}#stops button{font-size:9px}}
+nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+nav section:first-child button{min-height:36px}
+#state{top:calc(5% + 110px);max-width:95vw;font-size:12px}
+#level:not([hidden])~#state{top:calc(5% + 140px)}
+@media(max-width:520px) and (min-height:551px){
+ header{gap:8px}
+ nav{display:grid;grid-template-columns:1fr auto;gap:5px;width:100%}
+ nav section:first-child{grid-column:1/-1}
+ nav section button{flex:1;font-size:12px;min-height:34px}
+ nav section:first-child button{min-height:40px}
+ #level{top:calc(5% + 150px)}
+ #state{top:calc(5% + 152px)}
+ #level:not([hidden])~#state{top:calc(5% + 196px)}
+}
+@media(max-height:550px){
+ #state,#level:not([hidden])~#state{left:4%;top:22%;transform:none;font-size:11px}
+}
+@media(max-width:740px) and (max-height:550px){#brand{display:none}}
 </style>
 <div id="wait"><div><small>ÜRGÜP　/　CAPPADOCIA · TÜRKİYE</small><h1>History, Captured in Light</h1><p>Documenting Cappadocia’s Rock-Cut Heritage<br>Hi-Target V700S SLAM RTK</p><div id="startline"><div id="loadbar"></div></div><div id="loadmsg" role="status">Opening the HD survey…</div><button id="retry" onclick="location.reload()" hidden>Try again</button><a href="Aerial.jpg" >View cliff ↗</a><a href="Door.jpg" >Stone door ↗</a></div></div>
 
 <div id="ui" hidden><header><div id="brand"><svg width="43" height="43" viewBox="0 0 44 44" fill="none" stroke="#ffc065" stroke-width="1.6"><path d="M3 40V21a19 19 0 0 1 38 0v19H3ZM8 36V21a14 14 0 0 1 28 0v15M13 36V21a9 9 0 0 1 18 0v15"/><circle cx="22" cy="26" r="5"/></svg><div><strong>ÜRGÜP</strong><small>CAPPADOCIA · TÜRKİYE</small></div></div>
-<nav><section><button id="real">Surface</button><button id="dots">Points</button><button id="height">Elevation</button></section><section><button id="free">Orbit</button><button id="cut">Section</button><button id="inside">Inside</button></section><section><button id="info">About</button><button id="full" title="Full screen" aria-label="Full screen">⛶</button></section></nav></header>
+<nav><section><button id="real">Surface</button><button id="dots">RGB Points</button><button id="height">Elevation</button></section><section><button id="free">Orbit</button><button id="cut">Section</button><button id="inside">Inside</button></section><section><button id="info">About</button><button id="full" title="Full screen" aria-label="Full screen">⛶</button></section></nav></header>
 <div id="level" hidden><input id="slice" aria-label="Horizontal cut in LAS coordinates" type="range" min="-841" max="841" value="0"><span id="value"></span> <button id="infill" title="Highlight likely areas of infill">Infill</button></div><div id="hint"></div><div id="state" hidden role="status"></div>
 <div id="locator" hidden><small>LOWER CHAMBER　 /　 PLAN</small><canvas id="map" width="400" height="256"></canvas></div>
 <div id="desc"><div id="en"></div><h1 id="cn"></h1><div id="sub"></div></div>
@@ -61,4 +79,4 @@ window.problem=function(message){
  document.getElementById('loadmsg').textContent=message
 };
 setTimeout(function(){if(!document.getElementById('wait').hidden)document.getElementById('retry').hidden=false},90000)
-</script><script src="viewer-hd.js" onerror="problem('Could not load 3D. Try Safari or view the field photos.')"></script></html>
+</script><script src="viewer-hd.js?v=layers4" onerror="problem('Could not load 3D. Try Safari or view the field photos.')"></script></html>
